@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-95944H5TMZ"></script>
     <script>
@@ -8,26 +8,37 @@
       gtag('js', new Date());
       gtag('config', 'G-95944H5TMZ');
     </script>
-    
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Work | Emmanuel</title>
-    <meta name="description" content="Selected works of Emmanuel Onen - Senior Full Stack Developer.">
-    
+    <title>Selected Works | Emmanuel Onen</title>
+    <meta name="description" content="Selected full-stack engineering platforms and brand identity works by Emmanuel Onen — Founder of VynScripts.">
+
     <link rel="icon" href="images/farvicon.png" type="image/png">
     <link rel="apple-touch-icon" href="images/farvicon.png">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
-        
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
         /* 1. GLOBAL RESET */
-        body { font-family: 'Space Grotesk', sans-serif; background-color: #050505; color: #ffffff; overflow-x: hidden; }
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        .font-mono-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+        }
 
         /* 2. OPTIMIZED SCROLLBAR */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #0a0a0a; }
-        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: #2b2b2b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #444; }
 
         /* 3. PRELOADER */
         #preloader {
@@ -47,27 +58,66 @@
             100% { opacity: 1; transform: scale(1); }
         }
 
-        /* 4. PERFORMANCE OPTIMIZATIONS */
-        .project-card { 
-            transition: all 0.3s ease; 
-            transform-style: preserve-3d; 
-            transform: perspective(1000px); 
-            will-change: transform;
+        /* 4. AGENCY SHOWCASE TRANSITIONS */
+        .showcase-row {
+            transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.45s ease;
         }
-        .project-card:hover { transform: translateY(-5px); }
+        .showcase-index {
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.24);
+            color: transparent;
+            transition: color 0.4s ease, -webkit-text-stroke-color 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .showcase-row:hover .showcase-index {
+            color: #ffffff;
+            -webkit-text-stroke-color: #ffffff;
+            transform: translateX(4px);
+        }
+        .preview-stage {
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.45s ease, box-shadow 0.65s ease;
+        }
+        .showcase-row:hover .preview-stage {
+            border-color: rgba(255, 255, 255, 0.24);
+            box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.85);
+        }
+        .preview-mockup {
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .showcase-row:hover .preview-mockup {
+            transform: translateY(-6px) scale(1.02);
+        }
+
+        /* 5. LIGHTBOX MODAL */
+        #lightbox {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #lightbox.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #lightbox-img {
+            transform: scale(0.96);
+            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+        }
+        #lightbox.open #lightbox-img {
+            transform: scale(1);
+        }
     </style>
 </head>
-<body class="min-h-screen flex flex-col items-center p-4 relative pt-24">
-    
+<body class="min-h-screen flex flex-col items-center relative pt-24">
+
+    <!-- Preloader -->
     <div id="preloader">
-        <img src="images/logo.png" alt="Loading..." class="preloader-logo w-32 h-auto md:w-32 object-contain animate-pulse">
-    </div>
-    
-    <div class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none bg-[#050505]">
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,_rgba(120,50,255,0.1),transparent_50%),radial-gradient(circle_at_90%_0%,_rgba(50,100,255,0.1),transparent_50%),radial-gradient(circle_at_0%_100%,_rgba(255,50,150,0.1),transparent_50%)]"></div>
-        <div class="absolute inset-0 w-full h-full bg-noise opacity-[0.05]"></div>
+        <img src="images/logo.png" alt="Loading..." class="preloader-logo w-32 h-auto object-contain animate-pulse">
     </div>
 
+    <!-- Ambient Studio Backdrop -->
+    <div class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none bg-[#050505]">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,_rgba(120,50,255,0.09),transparent_55%),radial-gradient(circle_at_90%_20%,_rgba(45,212,191,0.06),transparent_45%),radial-gradient(circle_at_5%_85%,_rgba(59,130,246,0.07),transparent_50%)]"></div>
+    </div>
+
+    <!-- Floating Pill Navigation -->
     <nav class="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-neutral-900/90 backdrop-blur-md border border-white/10 rounded-full px-4 py-2 flex items-center justify-between shadow-2xl w-[95%] max-w-2xl md:w-auto md:px-6 md:py-3">
         <a href="index.html" class="flex-shrink-0 flex items-center">
             <img src="images/logo.png" alt="Logo" class="w-10 h-10 md:w-12 md:h-12 min-w-[40px] object-contain hover:opacity-80 transition">
@@ -75,7 +125,7 @@
         <div class="flex items-center gap-2 pl-2 md:pl-4">
             <div class="flex gap-3 md:gap-6 items-center">
                 <a href="index.html#about" class="text-xs md:text-sm text-neutral-400 hover:text-white transition font-medium">About</a>
-                <a href="projects.html" class="text-xs md:text-sm text-neutral-400 hover:text-white transition font-medium">Work</a>
+                <a href="projects.html" class="text-xs md:text-sm text-white transition font-semibold">Work</a>
                 <a href="index.html#experience" class="text-xs md:text-sm text-neutral-400 hover:text-white transition font-medium">
                     <span class="md:hidden">Exp.</span><span class="hidden md:inline">Experience</span>
                 </a>
@@ -85,209 +135,577 @@
         </div>
     </nav>
 
-    <div class="max-w-6xl w-full mt-10 mb-20 text-center">
-        <h1 class="text-5xl md:text-8xl font-bold mb-6 tracking-tighter">Selected Works</h1>
-        <p class="text-neutral-400 max-w-xl mx-auto text-lg">
-            A collection of projects where design meets code.
-        </p>
-        
-        <div class="flex justify-center gap-4 mt-10 overflow-x-auto pb-4">
-            <button class="filter-btn px-6 py-2 rounded-full bg-white text-black text-sm font-medium transition whitespace-nowrap" data-filter="all">All Projects</button>
-            <button class="filter-btn px-6 py-2 rounded-full border border-white/10 text-neutral-400 hover:text-white hover:border-white text-sm transition whitespace-nowrap" data-filter="web">Web Dev</button>
-            <button class="filter-btn px-6 py-2 rounded-full border border-white/10 text-neutral-400 hover:text-white hover:border-white text-sm transition whitespace-nowrap" data-filter="mobile">Mobile Apps</button>
-            <button class="filter-btn px-6 py-2 rounded-full border border-white/10 text-neutral-400 hover:text-white hover:border-white text-sm transition whitespace-nowrap" data-filter="design">Graphic Design</button>
-        </div>
-    </div>
-
-    <div class="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-8 pb-20">
-
-        <div class="project-card category-web group relative h-[420px] rounded-3xl overflow-hidden border border-white/10 hover:border-blue-500/40 bg-neutral-900/60 cursor-pointer">
-            <a href="https://vynscripts-academy.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="Open VynScripts Academy" class="absolute inset-0 z-20"></a>
-            <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-72 h-72 bg-blue-500/15 rounded-full blur-[80px] pointer-events-none"></div>
-
-            <div class="relative z-10 h-full w-full flex flex-col justify-between p-6 pb-0 md:p-8 md:pb-0">
-                <div>
-                    <div class="flex items-center justify-between gap-3 mb-2">
-                        <h3 class="text-2xl font-bold text-white group-hover:text-blue-400 transition">VynScripts Academy</h3>
-                        <span class="px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-300 text-xs font-medium whitespace-nowrap">Live App ↗</span>
-                    </div>
-                    <p class="text-neutral-400 text-sm leading-relaxed mb-3">Full-stack software engineering academy with a zero-install browser IDE, automated unit-test grading, live cohorts, and Paystack billing.</p>
-                    <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-neutral-300">
-                        <span class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10">Django</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10">PostgreSQL</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10">Pyodide IDE</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10">Paystack</span>
-                        <a href="https://github.com/Onen-smith/vynscripts-academy" target="_blank" rel="noopener noreferrer" class="relative z-30 ml-auto px-2.5 py-0.5 rounded-full bg-black/60 border border-white/20 hover:border-white text-white transition">GitHub ↗</a>
-                    </div>
+    <!-- ==================== EDITORIAL HEADER ==================== -->
+    <header class="max-w-7xl w-full px-4 sm:px-6 lg:px-8 pt-10 pb-12 md:pt-16 md:pb-16">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8 pb-10 border-b border-white/10">
+            <div>
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 mb-6">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="font-mono-num text-[11px] uppercase tracking-[0.18em] text-neutral-300">Selected Archive • 2024 — 2027</span>
                 </div>
+                <h1 class="text-5xl sm:text-7xl lg:text-8xl font-bold tracking-[-0.04em] leading-[0.95]">
+                    Selected <span class="text-neutral-500">Works.</span>
+                </h1>
+            </div>
 
-                <div class="relative w-[94%] mx-auto mt-5 flex-1 overflow-hidden">
-                    <div class="bg-[#161616] rounded-t-xl p-2 pb-0 border border-white/10 border-b-0 shadow-2xl h-full group-hover:scale-[1.03] group-hover:-translate-y-1 transition duration-500 ease-out">
-                        <div class="flex items-center gap-1.5 mb-2 px-1">
-                            <span class="w-2 h-2 rounded-full bg-red-500/70"></span>
-                            <span class="w-2 h-2 rounded-full bg-yellow-500/70"></span>
-                            <span class="w-2 h-2 rounded-full bg-green-500/70"></span>
-                            <span class="ml-2 text-[10px] font-mono text-neutral-500 truncate">vynscripts-academy.onrender.com</span>
-                        </div>
-                        <div class="overflow-hidden rounded-t-lg h-full">
-                            <img src="images/vynscripts-academy.jpg" class="object-cover object-top w-full h-full" alt="VynScripts Academy Screenshot" loading="lazy">
-                        </div>
-                    </div>
-                </div>
+            <div class="max-w-md">
+                <p class="text-neutral-400 text-base md:text-lg leading-relaxed">
+                    Production software platforms, full-stack systems, and brand identity visual works crafted with precision engineering and editorial clarity.
+                </p>
             </div>
         </div>
 
-        <div class="project-card category-web group relative h-[420px] rounded-3xl overflow-hidden border border-white/10 hover:border-teal-500/40 bg-neutral-900/60 cursor-pointer">
-            <a href="https://vynprop.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="Open VynProp" class="absolute inset-0 z-20"></a>
-            <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-72 h-72 bg-teal-500/15 rounded-full blur-[80px] pointer-events-none"></div>
+        <!-- Filter Rail + Live Counter -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6">
+            <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects">
+                <button class="filter-btn active px-5 py-2.5 rounded-full bg-white text-black text-xs sm:text-sm font-semibold transition whitespace-nowrap flex items-center gap-2" data-filter="all">
+                    <span>All Works</span>
+                    <span class="font-mono-num text-[11px] px-1.5 py-0.5 rounded-full bg-black/10">09</span>
+                </button>
+                <button class="filter-btn px-5 py-2.5 rounded-full border border-white/10 bg-white/[0.02] text-neutral-400 hover:text-white hover:border-white/30 text-xs sm:text-sm font-medium transition whitespace-nowrap flex items-center gap-2" data-filter="web">
+                    <span>Full-Stack &amp; Web</span>
+                    <span class="font-mono-num text-[11px] px-1.5 py-0.5 rounded-full bg-white/10">04</span>
+                </button>
+                <button class="filter-btn px-5 py-2.5 rounded-full border border-white/10 bg-white/[0.02] text-neutral-400 hover:text-white hover:border-white/30 text-xs sm:text-sm font-medium transition whitespace-nowrap flex items-center gap-2" data-filter="design">
+                    <span>Brand &amp; Visual Design</span>
+                    <span class="font-mono-num text-[11px] px-1.5 py-0.5 rounded-full bg-white/10">05</span>
+                </button>
+            </div>
 
-            <div class="relative z-10 h-full w-full flex flex-col justify-between p-6 pb-0 md:p-8 md:pb-0">
-                <div>
-                    <div class="flex items-center justify-between gap-3 mb-2">
-                        <h3 class="text-2xl font-bold text-white group-hover:text-teal-400 transition">VynProp</h3>
-                        <span class="px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-300 text-xs font-medium whitespace-nowrap">Live App ↗</span>
-                    </div>
-                    <p class="text-neutral-400 text-sm leading-relaxed mb-3">Scam-free campus &amp; city property rental marketplace connecting tenants directly with KYC-verified landlords and digital rent receipts.</p>
-                    <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-neutral-300">
-                        <span class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10">Django</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10">PostgreSQL</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10">HTMX</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10">Tailwind CSS</span>
-                        <a href="https://github.com/Onen-smith/VynProp" target="_blank" rel="noopener noreferrer" class="relative z-30 ml-auto px-2.5 py-0.5 rounded-full bg-black/60 border border-white/20 hover:border-white text-white transition">GitHub ↗</a>
-                    </div>
-                </div>
-
-                <div class="relative w-[94%] mx-auto mt-5 flex-1 overflow-hidden">
-                    <div class="bg-[#161616] rounded-t-xl p-2 pb-0 border border-white/10 border-b-0 shadow-2xl h-full group-hover:scale-[1.03] group-hover:-translate-y-1 transition duration-500 ease-out">
-                        <div class="flex items-center gap-1.5 mb-2 px-1">
-                            <span class="w-2 h-2 rounded-full bg-red-500/70"></span>
-                            <span class="w-2 h-2 rounded-full bg-yellow-500/70"></span>
-                            <span class="w-2 h-2 rounded-full bg-green-500/70"></span>
-                            <span class="ml-2 text-[10px] font-mono text-neutral-500 truncate">vynprop.onrender.com</span>
-                        </div>
-                        <div class="overflow-hidden rounded-t-lg h-full">
-                            <img src="images/vynprop.jpg" class="object-cover object-top w-full h-full" alt="VynProp Screenshot" loading="lazy">
-                        </div>
-                    </div>
-                </div>
+            <div class="font-mono-num text-xs text-neutral-500 uppercase tracking-widest">
+                Showing <span id="visible-count" class="text-white font-semibold">09</span> Projects
             </div>
         </div>
+    </header>
 
-        <div class="project-card category-web group relative h-[420px] rounded-3xl overflow-hidden border border-white/10 hover:border-amber-500/40 bg-neutral-900/60 cursor-pointer">
-            <a href="https://github.com/Onen-smith/Telents-hub-defense-project" target="_blank" rel="noopener noreferrer" aria-label="Open TalentHub Repository" class="absolute inset-0 z-20"></a>
-            <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-72 h-72 bg-amber-500/15 rounded-full blur-[80px] pointer-events-none"></div>
+    <!-- ==================== AGENCY NUMBERED SHOWCASE ==================== -->
+    <main class="max-w-7xl w-full px-4 sm:px-6 lg:px-8 pb-24">
+        <div id="showcase-list" class="divide-y divide-white/10 border-t border-b border-white/10">
 
-            <div class="relative z-10 h-full w-full flex flex-col justify-between p-6 pb-0 md:p-8 md:pb-0">
-                <div>
-                    <div class="flex items-center justify-between gap-3 mb-2">
-                        <h3 class="text-2xl font-bold text-white group-hover:text-amber-400 transition">TalentHub</h3>
-                        <span class="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-medium whitespace-nowrap">GitHub ↗</span>
-                    </div>
-                    <p class="text-neutral-400 text-sm leading-relaxed mb-3">Curated freelance talent &amp; escrow marketplace connecting clients with verified engineers and designers, backed by Paystack milestone escrow and real-time chat.</p>
-                    <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-neutral-300">
-                        <span class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10">Django</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10">PostgreSQL</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10">Paystack Escrow</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10">Cloudinary</span>
-                    </div>
-                </div>
+            <!-- 01: VYNSCRIPTS ACADEMY -->
+            <article class="showcase-row project-item category-web group py-12 md:py-16 lg:py-20 px-2 md:px-6 rounded-2xl hover:bg-white/[0.015]">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <!-- Editorial Spec Column -->
+                    <div class="lg:col-span-5 min-w-0 flex flex-col justify-between space-y-6">
+                        <div>
+                            <div class="flex items-center gap-4 mb-5">
+                                <span class="showcase-index font-mono-num text-4xl md:text-5xl font-bold leading-none select-none">01</span>
+                                <div class="h-px flex-1 bg-white/10"></div>
+                                <span class="font-mono-num text-[11px] uppercase tracking-[0.16em] text-blue-400 bg-blue-500/10 border border-blue-500/25 px-3 py-1 rounded-full">EdTech Platform</span>
+                            </div>
 
-                <div class="relative w-[94%] mx-auto mt-5 flex-1 overflow-hidden">
-                    <div class="bg-[#161616] rounded-t-xl p-2 pb-0 border border-white/10 border-b-0 shadow-2xl h-full group-hover:scale-[1.03] group-hover:-translate-y-1 transition duration-500 ease-out">
-                        <div class="flex items-center gap-1.5 mb-2 px-1">
-                            <span class="w-2 h-2 rounded-full bg-red-500/70"></span>
-                            <span class="w-2 h-2 rounded-full bg-yellow-500/70"></span>
-                            <span class="w-2 h-2 rounded-full bg-green-500/70"></span>
-                            <span class="ml-2 text-[10px] font-mono text-neutral-500 truncate">talenthub • escrow marketplace</span>
+                            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white group-hover:text-blue-400 transition duration-300 mb-4">
+                                VynScripts Academy
+                            </h2>
+
+                            <p class="text-neutral-400 text-base leading-relaxed mb-5">
+                                Industrial software engineering, data, and design academy engineered with an in-browser Python IDE, automated unit-test code grading, live cohort classrooms, and Paystack subscription billing.
+                            </p>
+
+                            <ul class="space-y-2 text-sm text-neutral-300 mb-6 border-l border-white/10 pl-4">
+                                <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0 mt-2"></span><span>Zero-install browser coding workspace powered by Pyodide</span></li>
+                                <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0 mt-2"></span><span>Automated spec grading, cohort chat &amp; verifiable PDF certificates</span></li>
+                                <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0 mt-2"></span><span>Neon PostgreSQL pooling, OAuth &amp; Paystack webhooks</span></li>
+                            </ul>
                         </div>
-                        <div class="overflow-hidden rounded-t-lg h-full">
-                            <img src="images/talenthub.jpg" class="object-cover object-top w-full h-full" alt="TalentHub Screenshot" loading="lazy">
+
+                        <div class="space-y-6">
+                            <div class="flex flex-wrap gap-2 text-xs font-mono-num text-neutral-300">
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">Django 5</span>
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">PostgreSQL</span>
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">DRF</span>
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">Pyodide IDE</span>
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">Paystack</span>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-3 pt-1">
+                                <a href="https://vynscripts-academy.onrender.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black text-sm font-bold hover:bg-blue-400 hover:text-black transition">
+                                    <span>Launch Live App</span>
+                                    <span>↗</span>
+                                </a>
+                                <a href="https://github.com/Onen-smith/vynscripts-academy" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/[0.04] border border-white/15 hover:border-white text-white text-sm font-medium transition">
+                                    <span>GitHub</span>
+                                    <span>↗</span>
+                                </a>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
 
-        <div class="project-card category-web group relative h-[420px] rounded-3xl overflow-hidden border border-white/10 bg-neutral-900/60 cursor-pointer flex flex-col items-center justify-center">
-            <a href="#" class="absolute inset-0 z-20"></a>
-            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-purple-500/20 rounded-full blur-[80px]"></div>
-            
-            <div class="relative w-[70%] z-10 group-hover:scale-105 transition duration-500 ease-out transform translate-y-4">
-                <div class="bg-[#1a1a1a] rounded-t-xl p-2 pb-0 border border-white/5 shadow-2xl">
-                    <div class="w-1 h-1 bg-white/20 rounded-full mx-auto mb-1"></div>
-                    <div class="overflow-hidden rounded-t-lg relative aspect-[16/10]">
-                        <img src="images/portfolio-v1.png" class="object-cover w-full h-full" alt="Portfolio Screenshot">
-                        <div class="absolute inset-0 bg-gradient-to-tr from-white/5 to-transparent pointer-events-none"></div>
+                    <!-- Oversized Visual Stage -->
+                    <div class="lg:col-span-7 min-w-0">
+                        <a href="https://vynscripts-academy.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="Open VynScripts Academy live site" class="preview-stage block relative rounded-2xl md:rounded-3xl border border-white/10 bg-gradient-to-b from-neutral-900/90 to-[#080808] p-4 sm:p-6 md:p-8 pb-0 sm:pb-0 md:pb-0 overflow-hidden">
+                            <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-500/20 rounded-full blur-[100px] pointer-events-none"></div>
+                            <div class="preview-mockup relative z-10 bg-[#141414] rounded-t-xl sm:rounded-t-2xl p-2 sm:p-3 pb-0 sm:pb-0 border border-white/10 border-b-0 shadow-2xl">
+                                <div class="flex items-center justify-between mb-2.5 px-1.5">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-red-500/75"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/75"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-green-500/75"></span>
+                                    </div>
+                                    <span class="font-mono-num text-[11px] text-neutral-400 bg-black/50 px-3 py-0.5 rounded-full border border-white/5 truncate max-w-[230px] sm:max-w-none">vynscripts-academy.onrender.com</span>
+                                    <span class="text-[11px] text-blue-400 font-medium hidden sm:inline">Live ●</span>
+                                </div>
+                                <div class="aspect-[16/10] overflow-hidden rounded-t-lg bg-neutral-950">
+                                    <img src="images/vynscripts-academy.jpg" alt="VynScripts Academy Platform Preview" class="w-full h-full object-cover object-top">
+                                </div>
+                            </div>
+                        </a>
                     </div>
                 </div>
-            </div>
-            
-            <div class="absolute top-6 left-6 z-10">
-                <h3 class="text-xl font-bold text-white mb-1 drop-shadow-md">Portfolio V1</h3>
-                <p class="text-neutral-300 text-xs font-mono bg-black/50 backdrop-blur-md px-2 py-1 rounded-md inline-block border border-white/10">You are here</p>
-            </div>
-        </div>
+            </article>
 
-        <div class="project-card category-web group relative h-[400px] rounded-3xl overflow-hidden border border-white/10 bg-neutral-900/60 cursor-pointer">
-            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-40 group-hover:scale-105 transition duration-700">
-            <div class="absolute bottom-0 left-0 w-full p-8 flex flex-col md:flex-row justify-between items-end">
-                <div>
-                    <h2 class="text-3xl font-bold mb-2">Nexus Banking</h2>
-                    <p class="text-neutral-400 text-sm">Fintech Dashboard</p>
+            <!-- 02: VYNPROP -->
+            <article class="showcase-row project-item category-web group py-12 md:py-16 lg:py-20 px-2 md:px-6 rounded-2xl hover:bg-white/[0.015]">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div class="lg:col-span-5 min-w-0 flex flex-col justify-between space-y-6">
+                        <div>
+                            <div class="flex items-center gap-4 mb-5">
+                                <span class="showcase-index font-mono-num text-4xl md:text-5xl font-bold leading-none select-none">02</span>
+                                <div class="h-px flex-1 bg-white/10"></div>
+                                <span class="font-mono-num text-[11px] uppercase tracking-[0.16em] text-teal-300 bg-teal-500/10 border border-teal-500/25 px-3 py-1 rounded-full">PropTech Marketplace</span>
+                            </div>
+
+                            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white group-hover:text-teal-400 transition duration-300 mb-4">
+                                VynProp
+                            </h2>
+
+                            <p class="text-neutral-400 text-base leading-relaxed mb-5">
+                                Anti-scam campus and city rental marketplace connecting students and residents directly with KYC-verified property owners across Calabar — eliminating middlemen and double-rented listings.
+                            </p>
+
+                            <ul class="space-y-2 text-sm text-neutral-300 mb-6 border-l border-white/10 pl-4">
+                                <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-teal-400 shrink-0 mt-2"></span><span>Dedicated Owner Workspace &amp; Renter Portal with KYC verification</span></li>
+                                <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-teal-400 shrink-0 mt-2"></span><span>Automatic listing de-duplication once a lease is active</span></li>
+                                <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-teal-400 shrink-0 mt-2"></span><span>Verifiable digital rent receipts &amp; instant viewing inquiries</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div class="flex flex-wrap gap-2 text-xs font-mono-num text-neutral-300">
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">Django 5</span>
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">PostgreSQL</span>
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">HTMX</span>
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">Alpine.js</span>
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">Tailwind CSS</span>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-3 pt-1">
+                                <a href="https://vynprop.onrender.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black text-sm font-bold hover:bg-teal-400 hover:text-black transition">
+                                    <span>Launch Live App</span>
+                                    <span>↗</span>
+                                </a>
+                                <a href="https://github.com/Onen-smith/VynProp" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/[0.04] border border-white/15 hover:border-white text-white text-sm font-medium transition">
+                                    <span>GitHub</span>
+                                    <span>↗</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 min-w-0">
+                        <a href="https://vynprop.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="Open VynProp live site" class="preview-stage block relative rounded-2xl md:rounded-3xl border border-white/10 bg-gradient-to-b from-neutral-900/90 to-[#080808] p-4 sm:p-6 md:p-8 pb-0 sm:pb-0 md:pb-0 overflow-hidden">
+                            <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-96 h-96 bg-teal-500/20 rounded-full blur-[100px] pointer-events-none"></div>
+                            <div class="preview-mockup relative z-10 bg-[#141414] rounded-t-xl sm:rounded-t-2xl p-2 sm:p-3 pb-0 sm:pb-0 border border-white/10 border-b-0 shadow-2xl">
+                                <div class="flex items-center justify-between mb-2.5 px-1.5">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-red-500/75"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/75"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-green-500/75"></span>
+                                    </div>
+                                    <span class="font-mono-num text-[11px] text-neutral-400 bg-black/50 px-3 py-0.5 rounded-full border border-white/5 truncate max-w-[230px] sm:max-w-none">vynprop.onrender.com</span>
+                                    <span class="text-[11px] text-teal-400 font-medium hidden sm:inline">Live ●</span>
+                                </div>
+                                <div class="aspect-[16/10] overflow-hidden rounded-t-lg bg-neutral-950">
+                                    <img src="images/vynprop.jpg" alt="VynProp Rental Marketplace Preview" class="w-full h-full object-cover object-top" loading="lazy">
+                                </div>
+                            </div>
+                        </a>
+                    </div>
                 </div>
-                <span class="px-6 py-2 rounded-full border border-white/20 bg-black/50 text-sm mt-4 md:mt-0">View Case Study ↗</span>
-            </div>
-        </div>
+            </article>
 
-        <div class="project-card category-mobile group relative h-[400px] rounded-3xl overflow-hidden border border-white/10 bg-neutral-900/60 cursor-pointer">
-            <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=1000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-40 group-hover:scale-105 transition duration-700">
-            <div class="absolute top-8 right-8 bg-black/50 px-3 py-1 rounded-full text-xs border border-white/10">Mobile App</div>
-            <div class="absolute bottom-0 left-0 w-full p-8">
-                <h3 class="text-2xl font-bold mb-1">E-Commerce App</h3>
-                <p class="text-neutral-400 text-sm">React Native • Firebase</p>
-            </div>
-        </div>
+            <!-- 03: TALENTHUB -->
+            <article class="showcase-row project-item category-web group py-12 md:py-16 lg:py-20 px-2 md:px-6 rounded-2xl hover:bg-white/[0.015]">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div class="lg:col-span-5 min-w-0 flex flex-col justify-between space-y-6">
+                        <div>
+                            <div class="flex items-center gap-4 mb-5">
+                                <span class="showcase-index font-mono-num text-4xl md:text-5xl font-bold leading-none select-none">03</span>
+                                <div class="h-px flex-1 bg-white/10"></div>
+                                <span class="font-mono-num text-[11px] uppercase tracking-[0.16em] text-amber-300 bg-amber-500/10 border border-amber-500/25 px-3 py-1 rounded-full">Escrow Marketplace</span>
+                            </div>
 
-        <div class="project-card category-design group relative h-[400px] rounded-3xl overflow-hidden border border-white/10 bg-neutral-900/60 cursor-pointer">
-            <img src="images/my page 3.png" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-40 group-hover:scale-105 transition duration-700">
-            <div class="absolute top-8 right-8 bg-black/50 px-3 py-1 rounded-full text-xs border border-white/10">Graphic Design</div>
-            <div class="absolute bottom-0 left-0 w-full p-8"><h3 class="text-2xl font-bold mb-1">LOGO DESIGN</h3><p class="text-neutral-400 text-sm">CorelDraw</p></div>
-        </div>
+                            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white group-hover:text-amber-400 transition duration-300 mb-4">
+                                TalentHub
+                            </h2>
 
-        <div class="project-card category-design group relative h-[400px] rounded-3xl overflow-hidden border border-white/10 bg-neutral-900/60 cursor-pointer">
-            <img src="images/my page 2.png" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-40 group-hover:scale-105 transition duration-700">
-            <div class="absolute top-8 right-8 bg-black/50 px-3 py-1 rounded-full text-xs border border-white/10">Graphic Design</div>
-            <div class="absolute bottom-0 left-0 w-full p-8"><h3 class="text-2xl font-bold mb-1">Abstract Logo</h3><p class="text-neutral-400 text-sm">CorelDraw</p></div>
-        </div>
+                            <p class="text-neutral-400 text-base leading-relaxed mb-5">
+                                Curated independent talent and milestone-escrow network built to connect businesses with verified engineers and designers by skill and city, protecting project funds until delivery sign-off.
+                            </p>
 
-        <div class="project-card category-design group relative h-[400px] rounded-3xl overflow-hidden border border-white/10 bg-neutral-900/60 cursor-pointer">
-            <img src="images/my page 5.png" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-40 group-hover:scale-105 transition duration-700">
-            <div class="absolute top-8 right-8 bg-black/50 px-3 py-1 rounded-full text-xs border border-white/10">Graphic Design</div>
-            <div class="absolute bottom-0 left-0 w-full p-8"><h3 class="text-2xl font-bold mb-1">Book Logo Design</h3><p class="text-neutral-400 text-sm">CorelDraw</p></div>
-        </div>
+                            <ul class="space-y-2 text-sm text-neutral-300 mb-6 border-l border-white/10 pl-4">
+                                <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0 mt-2"></span><span>Paystack-backed milestone escrow wallet &amp; NGN settlement ledger</span></li>
+                                <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0 mt-2"></span><span>Direct freelancer hiring, job briefs &amp; contract lifecycle tracking</span></li>
+                                <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0 mt-2"></span><span>Built-in real-time inbox messaging &amp; identity verification</span></li>
+                            </ul>
+                        </div>
 
-        <div class="project-card category-design group relative h-[400px] rounded-3xl overflow-hidden border border-white/10 bg-neutral-900/60 cursor-pointer">
-            <img src="images/my art pics 6.png" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-40 group-hover:scale-105 transition duration-700">
-            <div class="absolute top-8 right-8 bg-black/50 px-3 py-1 rounded-full text-xs border border-white/10">3D Pattern</div>
-            <div class="absolute bottom-0 left-0 w-full p-8"><h3 class="text-2xl font-bold mb-1">Geometric 3D Design</h3><p class="text-neutral-400 text-sm">CorelDraw</p></div>
-        </div>
-        
-        <div class="project-card category-design group relative h-[400px] rounded-3xl overflow-hidden border border-white/10 bg-neutral-900/60 cursor-pointer">
-            <img src="images/official.jpg" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-40 group-hover:scale-105 transition duration-700">
-            <div class="absolute top-8 right-8 bg-black/50 px-3 py-1 rounded-full text-xs border border-white/10">Poster Art</div>
-            <div class="absolute bottom-0 left-0 w-full p-8"><h3 class="text-2xl font-bold mb-1">Dripping Effect</h3><p class="text-neutral-400 text-sm">CorelDraw</p></div>
-        </div>
+                        <div class="space-y-6">
+                            <div class="flex flex-wrap gap-2 text-xs font-mono-num text-neutral-300">
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">Django</span>
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">PostgreSQL</span>
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">Paystack Escrow</span>
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">Cloudinary</span>
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">OAuth 2.0</span>
+                            </div>
 
-    </div>
+                            <div class="flex flex-wrap items-center gap-3 pt-1">
+                                <a href="https://github.com/Onen-smith/Telents-hub-defense-project" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black text-sm font-bold hover:bg-amber-400 hover:text-black transition">
+                                    <span>View Repository</span>
+                                    <span>↗</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
 
-    <div class="w-full border-t border-white/10 bg-neutral-900/20 mt-auto">
-        <div class="max-w-6xl mx-auto py-20 px-4 text-center">
-            <h2 class="text-4xl md:text-6xl font-bold mb-6">Ready to build something?</h2>
-            <a href="contact.html" class="inline-block bg-white text-black px-8 py-4 rounded-full font-bold hover:scale-105 transition">Start a Project</a>
+                    <div class="lg:col-span-7 min-w-0">
+                        <a href="https://github.com/Onen-smith/Telents-hub-defense-project" target="_blank" rel="noopener noreferrer" aria-label="Open TalentHub repository" class="preview-stage block relative rounded-2xl md:rounded-3xl border border-white/10 bg-gradient-to-b from-neutral-900/90 to-[#080808] p-4 sm:p-6 md:p-8 pb-0 sm:pb-0 md:pb-0 overflow-hidden">
+                            <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-96 h-96 bg-amber-500/15 rounded-full blur-[100px] pointer-events-none"></div>
+                            <div class="preview-mockup relative z-10 bg-[#141414] rounded-t-xl sm:rounded-t-2xl p-2 sm:p-3 pb-0 sm:pb-0 border border-white/10 border-b-0 shadow-2xl">
+                                <div class="flex items-center justify-between mb-2.5 px-1.5">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-red-500/75"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/75"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-green-500/75"></span>
+                                    </div>
+                                    <span class="font-mono-num text-[11px] text-neutral-400 bg-black/50 px-3 py-0.5 rounded-full border border-white/5 truncate max-w-[230px] sm:max-w-none">talenthub • escrow marketplace</span>
+                                    <span class="text-[11px] text-amber-300 font-medium hidden sm:inline">Full-Stack</span>
+                                </div>
+                                <div class="aspect-[16/10] overflow-hidden rounded-t-lg bg-neutral-950">
+                                    <img src="images/talenthub.jpg" alt="TalentHub Escrow Marketplace Preview" class="w-full h-full object-cover object-top" loading="lazy">
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 04: PERSONAL PORTFOLIO ARCHITECTURE -->
+            <article class="showcase-row project-item category-web group py-12 md:py-16 lg:py-20 px-2 md:px-6 rounded-2xl hover:bg-white/[0.015]">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div class="lg:col-span-5 min-w-0 flex flex-col justify-between space-y-6">
+                        <div>
+                            <div class="flex items-center gap-4 mb-5">
+                                <span class="showcase-index font-mono-num text-4xl md:text-5xl font-bold leading-none select-none">04</span>
+                                <div class="h-px flex-1 bg-white/10"></div>
+                                <span class="font-mono-num text-[11px] uppercase tracking-[0.16em] text-purple-300 bg-purple-500/10 border border-purple-500/25 px-3 py-1 rounded-full">Interactive Web</span>
+                            </div>
+
+                            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white group-hover:text-purple-400 transition duration-300 mb-4">
+                                Emmanuel Onen — Portfolio
+                            </h2>
+
+                            <p class="text-neutral-400 text-base leading-relaxed mb-5">
+                                Personal engineering and visual design flagship built with a dark bento-grid homepage, hardware-accelerated spatial tilt physics, editorial project archive, and instant Formspree &amp; WhatsApp inquiry routing.
+                            </p>
+
+                            <ul class="space-y-2 text-sm text-neutral-300 mb-6 border-l border-white/10 pl-4">
+                                <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0 mt-2"></span><span>Zero-framework static speed with sub-second Render CDN delivery</span></li>
+                                <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0 mt-2"></span><span>3D perspective bento cards &amp; agency-numbered work showcase</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div class="flex flex-wrap gap-2 text-xs font-mono-num text-neutral-300">
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">HTML5</span>
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">Tailwind CSS</span>
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">JavaScript ES6+</span>
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">Render CDN</span>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-3 pt-1">
+                                <a href="index.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/[0.08] border border-white/15 hover:bg-white hover:text-black text-white text-sm font-bold transition">
+                                    <span>Explore Homepage</span>
+                                    <span>→</span>
+                                </a>
+                                <a href="https://github.com/Onen-smith/Portfolio-website" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/[0.04] border border-white/15 hover:border-white text-white text-sm font-medium transition">
+                                    <span>GitHub</span>
+                                    <span>↗</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 min-w-0">
+                        <a href="index.html" aria-label="Return to Portfolio Homepage" class="preview-stage block relative rounded-2xl md:rounded-3xl border border-white/10 bg-gradient-to-b from-neutral-900/90 to-[#080808] p-4 sm:p-6 md:p-8 pb-0 sm:pb-0 md:pb-0 overflow-hidden">
+                            <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-96 h-96 bg-purple-500/20 rounded-full blur-[100px] pointer-events-none"></div>
+                            <div class="preview-mockup relative z-10 bg-[#141414] rounded-t-xl sm:rounded-t-2xl p-2 sm:p-3 pb-0 sm:pb-0 border border-white/10 border-b-0 shadow-2xl">
+                                <div class="flex items-center justify-between mb-2.5 px-1.5">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-red-500/75"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/75"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-green-500/75"></span>
+                                    </div>
+                                    <span class="font-mono-num text-[11px] text-neutral-400 bg-black/50 px-3 py-0.5 rounded-full border border-white/5 truncate max-w-[230px] sm:max-w-none">onen-emmanuel-portfolio-site.onrender.com</span>
+                                    <span class="text-[11px] text-purple-300 font-medium hidden sm:inline">You are here</span>
+                                </div>
+                                <div class="aspect-[16/10] overflow-hidden rounded-t-lg bg-neutral-950">
+                                    <img src="images/portfolio-v1.png" alt="Emmanuel Onen Portfolio Preview" class="w-full h-full object-cover object-top" loading="lazy">
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 05: ARCHITECTURAL MONOGRAM EMBLEM -->
+            <article class="showcase-row project-item category-design group py-12 md:py-16 lg:py-20 px-2 md:px-6 rounded-2xl hover:bg-white/[0.015]">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div class="lg:col-span-5 min-w-0 flex flex-col justify-between space-y-6">
+                        <div>
+                            <div class="flex items-center gap-4 mb-5">
+                                <span class="showcase-index font-mono-num text-4xl md:text-5xl font-bold leading-none select-none">05</span>
+                                <div class="h-px flex-1 bg-white/10"></div>
+                                <span class="font-mono-num text-[11px] uppercase tracking-[0.16em] text-orange-300 bg-orange-500/10 border border-orange-500/25 px-3 py-1 rounded-full">Brand Identity</span>
+                            </div>
+
+                            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white group-hover:text-orange-300 transition duration-300 mb-4">
+                                Apex Pillar Brand Emblem
+                            </h2>
+
+                            <p class="text-neutral-400 text-base leading-relaxed mb-5">
+                                Precision vector corporate mark combining ascending metallic gold architectural spires enclosed within a brushed silver ring — crafted for executive signage and dark-surface brand applications.
+                            </p>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div class="flex flex-wrap gap-2 text-xs font-mono-num text-neutral-300">
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">CorelDRAW</span>
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">Vector Geometry</span>
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">Metallic Gradients</span>
+                            </div>
+
+                            <div>
+                                <button type="button" data-lightbox-index="0" class="lightbox-trigger inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white/[0.06] border border-white/15 hover:bg-white hover:text-black text-white text-sm font-semibold transition">
+                                    <span>Inspect Full Artwork</span>
+                                    <span>⤢</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 min-w-0">
+                        <div data-lightbox-index="0" role="button" tabindex="0" aria-label="Expand Apex Pillar Brand Emblem" class="lightbox-trigger preview-stage relative aspect-[16/10] rounded-2xl md:rounded-3xl border border-white/10 bg-[#0c0c0c] overflow-hidden cursor-zoom-in flex items-center justify-center p-6 sm:p-10">
+                            <img src="images/my page 3.png" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-3xl opacity-25 scale-110 pointer-events-none">
+                            <img src="images/my page 3.png" alt="Apex Pillar Brand Emblem" class="preview-mockup relative z-10 max-h-full max-w-full object-contain rounded-xl shadow-2xl" loading="lazy">
+                            <span class="absolute bottom-4 right-4 z-20 px-3.5 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-xs font-mono-num text-neutral-200 opacity-80 group-hover:opacity-100 group-hover:border-white/40 transition">Expand ⤢</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 06: ABSTRACT CHROMATIC MARK -->
+            <article class="showcase-row project-item category-design group py-12 md:py-16 lg:py-20 px-2 md:px-6 rounded-2xl hover:bg-white/[0.015]">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div class="lg:col-span-5 min-w-0 flex flex-col justify-between space-y-6">
+                        <div>
+                            <div class="flex items-center gap-4 mb-5">
+                                <span class="showcase-index font-mono-num text-4xl md:text-5xl font-bold leading-none select-none">06</span>
+                                <div class="h-px flex-1 bg-white/10"></div>
+                                <span class="font-mono-num text-[11px] uppercase tracking-[0.16em] text-pink-300 bg-pink-500/10 border border-pink-500/25 px-3 py-1 rounded-full">Logo System</span>
+                            </div>
+
+                            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white group-hover:text-pink-300 transition duration-300 mb-4">
+                                Tri-Lobe Chromatic Identity
+                            </h2>
+
+                            <p class="text-neutral-400 text-base leading-relaxed mb-5">
+                                Dynamic three-axis abstract identity explored across light and dark brand surfaces, pairing smooth 3D shaded form with vibrant multi-palette variations for versatile digital branding.
+                            </p>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div class="flex flex-wrap gap-2 text-xs font-mono-num text-neutral-300">
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">CorelDRAW</span>
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">Color Systems</span>
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">Brand Variations</span>
+                            </div>
+
+                            <div>
+                                <button type="button" data-lightbox-index="1" class="lightbox-trigger inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white/[0.06] border border-white/15 hover:bg-white hover:text-black text-white text-sm font-semibold transition">
+                                    <span>Inspect Full Artwork</span>
+                                    <span>⤢</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 min-w-0">
+                        <div data-lightbox-index="1" role="button" tabindex="0" aria-label="Expand Tri-Lobe Chromatic Identity" class="lightbox-trigger preview-stage relative aspect-[16/10] rounded-2xl md:rounded-3xl border border-white/10 bg-[#0c0c0c] overflow-hidden cursor-zoom-in flex items-center justify-center p-6 sm:p-8">
+                            <img src="images/my page 2.png" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-3xl opacity-25 scale-110 pointer-events-none">
+                            <img src="images/my page 2.png" alt="Tri-Lobe Chromatic Identity" class="preview-mockup relative z-10 max-h-full max-w-full object-contain rounded-xl shadow-2xl" loading="lazy">
+                            <span class="absolute bottom-4 right-4 z-20 px-3.5 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-xs font-mono-num text-neutral-200 opacity-80 group-hover:opacity-100 group-hover:border-white/40 transition">Expand ⤢</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 07: EDITORIAL BOOK MARK -->
+            <article class="showcase-row project-item category-design group py-12 md:py-16 lg:py-20 px-2 md:px-6 rounded-2xl hover:bg-white/[0.015]">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div class="lg:col-span-5 min-w-0 flex flex-col justify-between space-y-6">
+                        <div>
+                            <div class="flex items-center gap-4 mb-5">
+                                <span class="showcase-index font-mono-num text-4xl md:text-5xl font-bold leading-none select-none">07</span>
+                                <div class="h-px flex-1 bg-white/10"></div>
+                                <span class="font-mono-num text-[11px] uppercase tracking-[0.16em] text-indigo-300 bg-indigo-500/10 border border-indigo-500/25 px-3 py-1 rounded-full">Publishing Mark</span>
+                            </div>
+
+                            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white group-hover:text-indigo-300 transition duration-300 mb-4">
+                                Spectrum Open-Book Crest
+                            </h2>
+
+                            <p class="text-neutral-400 text-base leading-relaxed mb-5">
+                                Layered multi-page open-book emblem paired with custom blackletter display typography — designed for educational publishing, print media, and academic institutions.
+                            </p>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div class="flex flex-wrap gap-2 text-xs font-mono-num text-neutral-300">
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">CorelDRAW</span>
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">Emblem Design</span>
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">Display Type</span>
+                            </div>
+
+                            <div>
+                                <button type="button" data-lightbox-index="2" class="lightbox-trigger inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white/[0.06] border border-white/15 hover:bg-white hover:text-black text-white text-sm font-semibold transition">
+                                    <span>Inspect Full Artwork</span>
+                                    <span>⤢</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 min-w-0">
+                        <div data-lightbox-index="2" role="button" tabindex="0" aria-label="Expand Spectrum Open-Book Crest" class="lightbox-trigger preview-stage relative aspect-[16/10] rounded-2xl md:rounded-3xl border border-white/10 bg-[#0c0c0c] overflow-hidden cursor-zoom-in flex items-center justify-center p-6 sm:p-10">
+                            <img src="images/my page 5.png" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-3xl opacity-25 scale-110 pointer-events-none">
+                            <img src="images/my page 5.png" alt="Spectrum Open-Book Crest" class="preview-mockup relative z-10 max-h-full max-w-full object-contain rounded-xl shadow-2xl" loading="lazy">
+                            <span class="absolute bottom-4 right-4 z-20 px-3.5 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-xs font-mono-num text-neutral-200 opacity-80 group-hover:opacity-100 group-hover:border-white/40 transition">Expand ⤢</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 08: GEOMETRIC 3D TESSELLATION -->
+            <article class="showcase-row project-item category-design group py-12 md:py-16 lg:py-20 px-2 md:px-6 rounded-2xl hover:bg-white/[0.015]">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div class="lg:col-span-5 min-w-0 flex flex-col justify-between space-y-6">
+                        <div>
+                            <div class="flex items-center gap-4 mb-5">
+                                <span class="showcase-index font-mono-num text-4xl md:text-5xl font-bold leading-none select-none">08</span>
+                                <div class="h-px flex-1 bg-white/10"></div>
+                                <span class="font-mono-num text-[11px] uppercase tracking-[0.16em] text-yellow-300 bg-yellow-500/10 border border-yellow-500/25 px-3 py-1 rounded-full">3D Surface Pattern</span>
+                            </div>
+
+                            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white group-hover:text-yellow-300 transition duration-300 mb-4">
+                                Isometric Gold Lattice
+                            </h2>
+
+                            <p class="text-neutral-400 text-base leading-relaxed mb-5">
+                                Seamless interlocking isometric vector weave rendered with directional warm gold shading to produce tactile three-dimensional depth for luxury packaging and stage backdrops.
+                            </p>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div class="flex flex-wrap gap-2 text-xs font-mono-num text-neutral-300">
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">CorelDRAW</span>
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">Isometric Grid</span>
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">3D Shading</span>
+                            </div>
+
+                            <div>
+                                <button type="button" data-lightbox-index="3" class="lightbox-trigger inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white/[0.06] border border-white/15 hover:bg-white hover:text-black text-white text-sm font-semibold transition">
+                                    <span>Inspect Full Artwork</span>
+                                    <span>⤢</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 min-w-0">
+                        <div data-lightbox-index="3" role="button" tabindex="0" aria-label="Expand Isometric Gold Lattice" class="lightbox-trigger preview-stage relative aspect-[16/10] rounded-2xl md:rounded-3xl border border-white/10 bg-[#0c0c0c] overflow-hidden cursor-zoom-in flex items-center justify-center p-6 sm:p-8">
+                            <img src="images/my art pics 6.png" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-3xl opacity-30 scale-110 pointer-events-none">
+                            <img src="images/my art pics 6.png" alt="Isometric Gold Lattice 3D Design" class="preview-mockup relative z-10 max-h-full max-w-full object-contain rounded-xl shadow-2xl" loading="lazy">
+                            <span class="absolute bottom-4 right-4 z-20 px-3.5 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-xs font-mono-num text-neutral-200 opacity-80 group-hover:opacity-100 group-hover:border-white/40 transition">Expand ⤢</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 09: DRIPPING EFFECT POSTER ART -->
+            <article class="showcase-row project-item category-design group py-12 md:py-16 lg:py-20 px-2 md:px-6 rounded-2xl hover:bg-white/[0.015]">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div class="lg:col-span-5 min-w-0 flex flex-col justify-between space-y-6">
+                        <div>
+                            <div class="flex items-center gap-4 mb-5">
+                                <span class="showcase-index font-mono-num text-4xl md:text-5xl font-bold leading-none select-none">09</span>
+                                <div class="h-px flex-1 bg-white/10"></div>
+                                <span class="font-mono-num text-[11px] uppercase tracking-[0.16em] text-rose-300 bg-rose-500/10 border border-rose-500/25 px-3 py-1 rounded-full">Poster &amp; Composite</span>
+                            </div>
+
+                            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white group-hover:text-rose-300 transition duration-300 mb-4">
+                                Chromatic Drip Portrait
+                            </h2>
+
+                            <p class="text-neutral-400 text-base leading-relaxed mb-5">
+                                Mixed-media editorial portrait blending clean subject cutout, liquid silhouette drip masking, vibrant vector splash forms, and color-matched display lettering.
+                            </p>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div class="flex flex-wrap gap-2 text-xs font-mono-num text-neutral-300">
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">CorelDRAW</span>
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">Photo Compositing</span>
+                                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">Poster Art</span>
+                            </div>
+
+                            <div>
+                                <button type="button" data-lightbox-index="4" class="lightbox-trigger inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white/[0.06] border border-white/15 hover:bg-white hover:text-black text-white text-sm font-semibold transition">
+                                    <span>Inspect Full Artwork</span>
+                                    <span>⤢</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 min-w-0">
+                        <div data-lightbox-index="4" role="button" tabindex="0" aria-label="Expand Chromatic Drip Portrait" class="lightbox-trigger preview-stage relative aspect-[16/10] rounded-2xl md:rounded-3xl border border-white/10 bg-[#0c0c0c] overflow-hidden cursor-zoom-in flex items-center justify-center p-6 sm:p-8">
+                            <img src="images/official.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-3xl opacity-25 scale-110 pointer-events-none">
+                            <img src="images/official.jpg" alt="Chromatic Drip Portrait Poster Art" class="preview-mockup relative z-10 max-h-full max-w-full object-contain rounded-xl shadow-2xl" loading="lazy">
+                            <span class="absolute bottom-4 right-4 z-20 px-3.5 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-xs font-mono-num text-neutral-200 opacity-80 group-hover:opacity-100 group-hover:border-white/40 transition">Expand ⤢</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
         </div>
-    </div>
+    </main>
 
-    <footer class="w-full border-t border-white/10 bg-black pt-12 pb-8 mt-20">
+    <!-- ==================== CALL TO ACTION ==================== -->
+    <section class="w-full border-t border-white/10 bg-neutral-900/20 mt-auto">
+        <div class="max-w-5xl mx-auto py-20 md:py-24 px-4 text-center">
+            <p class="font-mono-num text-xs uppercase tracking-[0.2em] text-neutral-400 mb-4">Next Chapter</p>
+            <h2 class="text-4xl md:text-6xl font-bold tracking-tight mb-6">Ready to build something solid?</h2>
+            <p class="text-neutral-400 max-w-lg mx-auto mb-8">Whether it's a production web platform, API architecture, or brand identity system — let's turn your concept into reality.</p>
+            <a href="contact.html" class="inline-flex items-center gap-2 bg-white text-black px-8 py-4 rounded-full font-bold hover:scale-105 transition">
+                <span>Start a Project</span>
+                <span>→</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="w-full border-t border-white/10 bg-black pt-12 pb-8">
         <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
             <div class="text-center md:text-left">
                 <h2 class="text-2xl font-bold text-white mb-2">Emmanuel Onen</h2>
@@ -299,7 +717,8 @@
         </div>
     </footer>
 
-    <a href="https://wa.me/2349150621357?text=Hello%20Emmanuel,%20I'm%20interested%20in%20your%20services." target="_blank" class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2 group cursor-pointer">
+    <!-- ==================== WHATSAPP FLOATING WIDGET ==================== -->
+    <a href="https://wa.me/2349150621357?text=Hello%20Emmanuel,%20I'm%20interested%20in%20your%20services." target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-2 group cursor-pointer">
         <div class="bg-white text-black px-4 py-2 rounded-2xl rounded-tr-none shadow-xl mb-1 transform translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 origin-bottom-right">
             <p class="text-xs font-bold">Chat with me directly 👋</p>
             <p class="text-[10px] text-neutral-500">I reply instantly.</p>
@@ -315,49 +734,197 @@
         </div>
     </a>
 
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
-    <script>
-        // 1. Optimized Tilt
-        VanillaTilt.init(document.querySelectorAll(".project-card"), { max: 5, speed: 400, glare: true, "max-glare": 0.1, scale: 1.02, gyroscope: false });
+    <!-- ==================== FULL-SCREEN GRAPHIC DESIGN LIGHTBOX ==================== -->
+    <div id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork Viewer" class="fixed inset-0 z-[9999] bg-black/95 backdrop-blur-xl flex flex-col justify-between p-4 sm:p-8">
+        <!-- Top Bar -->
+        <div class="max-w-7xl w-full mx-auto flex items-center justify-between gap-4 z-10">
+            <div class="flex items-center gap-3">
+                <span id="lightbox-counter" class="font-mono-num text-xs px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white">01 / 05</span>
+                <div>
+                    <h3 id="lightbox-title" class="text-base sm:text-lg font-bold text-white leading-tight">Apex Pillar Brand Emblem</h3>
+                    <p id="lightbox-meta" class="text-xs text-neutral-400">Brand Identity • CorelDRAW</p>
+                </div>
+            </div>
+            <button type="button" id="lightbox-close" aria-label="Close viewer" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white hover:text-black border border-white/15 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+                <span class="hidden sm:inline">Close</span>
+                <span>✕</span>
+            </button>
+        </div>
 
-        // 2. Preloader
+        <!-- Stage & Prev/Next Controls -->
+        <div class="relative flex-1 flex items-center justify-center my-4 select-none" id="lightbox-backdrop">
+            <button type="button" id="lightbox-prev" aria-label="Previous artwork" class="absolute left-1 sm:left-4 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white hover:text-black border border-white/15 text-white flex items-center justify-center transition">
+                ←
+            </button>
+
+            <img id="lightbox-img" src="images/my page 3.png" alt="Expanded artwork" class="max-h-[76vh] max-w-[84vw] sm:max-w-[78vw] object-contain rounded-xl shadow-2xl">
+
+            <button type="button" id="lightbox-next" aria-label="Next artwork" class="absolute right-1 sm:right-4 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white hover:text-black border border-white/15 text-white flex items-center justify-center transition">
+                →
+            </button>
+        </div>
+
+        <!-- Bottom Hint -->
+        <div class="text-center font-mono-num text-[11px] text-neutral-500">
+            Use <span class="text-neutral-300">←</span> <span class="text-neutral-300">→</span> arrow keys to browse • <span class="text-neutral-300">ESC</span> to close
+        </div>
+    </div>
+
+    <script>
+        // 1. Preloader
         window.addEventListener("load", () => {
             const preloader = document.getElementById("preloader");
             setTimeout(() => {
                 preloader.classList.add("loaded");
-                setTimeout(() => { preloader.style.display = 'none'; }, 1000); 
-            }, 500); 
+                setTimeout(() => { preloader.style.display = "none"; }, 900);
+            }, 400);
         });
 
-        // 3. Filtering Logic
-        const filterButtons = document.querySelectorAll('.filter-btn');
-        const projectCards = document.querySelectorAll('.project-card');
+        // 2. Category Filtering + Dynamic Agency Re-Numbering (01, 02, 03...)
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const projectItems = document.querySelectorAll(".project-item");
+        const visibleCountEl = document.getElementById("visible-count");
 
         filterButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterButtons.forEach(b => { 
-                    b.classList.remove('bg-white', 'text-black'); 
-                    b.classList.add('text-neutral-400', 'border-white/10', 'border'); 
+            btn.addEventListener("click", () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove("active", "bg-white", "text-black", "font-semibold");
+                    b.classList.add("text-neutral-400", "border-white/10", "border", "bg-white/[0.02]", "font-medium");
                 });
-                btn.classList.remove('text-neutral-400', 'border-white/10', 'border');
-                btn.classList.add('bg-white', 'text-black');
+                btn.classList.remove("text-neutral-400", "border-white/10", "border", "bg-white/[0.02]", "font-medium");
+                btn.classList.add("active", "bg-white", "text-black", "font-semibold");
 
-                const filter = btn.getAttribute('data-filter');
-                projectCards.forEach(card => {
-                    if (filter === 'all' || card.classList.contains(`category-${filter}`)) {
-                        card.style.display = 'block';
-                        // Small animation when appearing
-                        card.animate([{ opacity: 0, transform: 'scale(0.95)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 300, fill: 'forwards' });
+                const filter = btn.getAttribute("data-filter");
+                let visibleIndex = 0;
+
+                projectItems.forEach(item => {
+                    const matches = filter === "all" || item.classList.contains(`category-${filter}`);
+                    if (matches) {
+                        visibleIndex += 1;
+                        item.style.display = "block";
+                        const numEl = item.querySelector(".showcase-index");
+                        if (numEl) numEl.textContent = String(visibleIndex).padStart(2, "0");
+                        item.animate(
+                            [{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "translateY(0)" }],
+                            { duration: 320, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" }
+                        );
                     } else {
-                        card.style.display = 'none';
+                        item.style.display = "none";
                     }
                 });
+
+                if (visibleCountEl) {
+                    visibleCountEl.textContent = String(visibleIndex).padStart(2, "0");
+                }
             });
         });
 
-        // 4. Security & Year
-        document.addEventListener('contextmenu', e => e.preventDefault());
-        document.onkeydown = e => { if (e.keyCode == 123) return false; }
+        // 3. Full-Screen Graphic Design Lightbox
+        const artworks = [
+            {
+                src: "images/my page 3.png",
+                title: "Apex Pillar Brand Emblem",
+                meta: "Brand Identity • CorelDRAW"
+            },
+            {
+                src: "images/my page 2.png",
+                title: "Tri-Lobe Chromatic Identity",
+                meta: "Logo System • CorelDRAW"
+            },
+            {
+                src: "images/my page 5.png",
+                title: "Spectrum Open-Book Crest",
+                meta: "Publishing Mark • CorelDRAW"
+            },
+            {
+                src: "images/my art pics 6.png",
+                title: "Isometric Gold Lattice",
+                meta: "3D Surface Pattern • CorelDRAW"
+            },
+            {
+                src: "images/official.jpg",
+                title: "Chromatic Drip Portrait",
+                meta: "Poster & Photo Composite • CorelDRAW"
+            }
+        ];
+
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightbox-img");
+        const lightboxTitle = document.getElementById("lightbox-title");
+        const lightboxMeta = document.getElementById("lightbox-meta");
+        const lightboxCounter = document.getElementById("lightbox-counter");
+        const lightboxClose = document.getElementById("lightbox-close");
+        const lightboxPrev = document.getElementById("lightbox-prev");
+        const lightboxNext = document.getElementById("lightbox-next");
+        const lightboxBackdrop = document.getElementById("lightbox-backdrop");
+
+        let currentArtwork = 0;
+
+        function updateLightboxSlide(index) {
+            currentArtwork = (index + artworks.length) % artworks.length;
+            const item = artworks[currentArtwork];
+            lightboxImg.style.opacity = "0.25";
+            setTimeout(() => {
+                lightboxImg.src = item.src;
+                lightboxImg.alt = item.title;
+                lightboxTitle.textContent = item.title;
+                lightboxMeta.textContent = item.meta;
+                lightboxCounter.textContent = `${String(currentArtwork + 1).padStart(2, "0")} / ${String(artworks.length).padStart(2, "0")}`;
+                lightboxImg.style.opacity = "1";
+            }, 90);
+        }
+
+        function openLightbox(index) {
+            currentArtwork = index;
+            const item = artworks[currentArtwork];
+            lightboxImg.src = item.src;
+            lightboxImg.alt = item.title;
+            lightboxTitle.textContent = item.title;
+            lightboxMeta.textContent = item.meta;
+            lightboxCounter.textContent = `${String(currentArtwork + 1).padStart(2, "0")} / ${String(artworks.length).padStart(2, "0")}`;
+            lightbox.classList.add("open");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove("open");
+            document.body.style.overflow = "";
+        }
+
+        document.querySelectorAll(".lightbox-trigger").forEach(trigger => {
+            trigger.addEventListener("click", () => {
+                const idx = parseInt(trigger.getAttribute("data-lightbox-index"), 10) || 0;
+                openLightbox(idx);
+            });
+            trigger.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    const idx = parseInt(trigger.getAttribute("data-lightbox-index"), 10) || 0;
+                    openLightbox(idx);
+                }
+            });
+        });
+
+        lightboxClose.addEventListener("click", closeLightbox);
+        lightboxPrev.addEventListener("click", (e) => { e.stopPropagation(); updateLightboxSlide(currentArtwork - 1); });
+        lightboxNext.addEventListener("click", (e) => { e.stopPropagation(); updateLightboxSlide(currentArtwork + 1); });
+        lightboxBackdrop.addEventListener("click", (e) => {
+            if (e.target === lightboxBackdrop) closeLightbox();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "F12") {
+                e.preventDefault();
+                return false;
+            }
+            if (!lightbox.classList.contains("open")) return;
+            if (e.key === "Escape") closeLightbox();
+            if (e.key === "ArrowRight") updateLightboxSlide(currentArtwork + 1);
+            if (e.key === "ArrowLeft") updateLightboxSlide(currentArtwork - 1);
+        });
+
+        // 4. Security & Dynamic Year
+        document.addEventListener("contextmenu", e => e.preventDefault());
         document.getElementById("year").innerText = new Date().getFullYear();
     </script>
 </body>
